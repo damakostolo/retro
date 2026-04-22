@@ -1,0 +1,185 @@
+.page {
+  display: grid;
+  gap: 24px;
+}
+
+.pageHeader {
+  display: grid;
+  gap: 10px;
+}
+
+.eyebrow {
+  margin: 0;
+  color: rgba(8, 16, 29, 0.72);
+  font-size: 0.76rem;
+  letter-spacing: 0.18em;
+}
+
+.sidebarEyebrow {
+  margin: 0 0 10px;
+  color: rgba(8, 16, 29, 0.72);
+  font-size: 0.75rem;
+  letter-spacing: 0.18em;
+}
+
+.pageHeader h1,
+.panel h2,
+.checkboxGroup h3 {
+  margin: 0;
+  font-family: 'Chakra Petch', sans-serif;
+}
+
+.metricsGrid {
+  display: grid;
+  gap: 18px;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.metricCard,
+.panel,
+.activityCard {
+  border-radius: 28px;
+  background: rgba(255, 255, 255, 0.96);
+  border: 1px solid rgba(16, 24, 40, 0.06);
+}
+
+.metricCard {
+  padding: 24px;
+}
+
+.metricCard span {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 2.2rem;
+  color: #27d7ff;
+  font-family: 'Chakra Petch', sans-serif;
+  font-weight: 700;
+}
+
+.metricCard p {
+  margin: 0;
+  color: rgba(8, 16, 29, 0.68);
+}
+
+.columns {
+  display: grid;
+  gap: 24px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.panel {
+  padding: 24px;
+  display: grid;
+  gap: 18px;
+}
+
+.panelHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+}
+
+.activityList {
+  display: grid;
+  gap: 12px;
+}
+
+.activityCard {
+  padding: 14px 16px;
+}
+
+.activityCard span,
+.activityCard small {
+  display: block;
+  margin-top: 4px;
+  color: rgba(8, 16, 29, 0.64);
+}
+
+.activityCard p {
+  margin: 8px 0 0;
+}
+
+.tableWrap {
+  overflow-x: auto;
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.table th,
+.table td {
+  padding: 14px 12px;
+  text-align: left;
+  border-bottom: 1px solid rgba(16, 24, 40, 0.04);
+  vertical-align: top;
+}
+
+.table th {
+  color: rgba(8, 16, 29, 0.64);
+  font-weight: 500;
+}
+
+.actionsCell {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.dangerButton {
+  border: none;
+  padding: 12px 14px;
+  border-radius: 14px;
+  background: rgba(255, 108, 108, 0.12);
+  color: #8b1f1f;
+  cursor: pointer;
+}
+
+.feedback {
+  margin: 0;
+  padding: 13px 14px;
+  border-radius: 16px;
+  background: rgba(39, 215, 255, 0.08);
+}
+
+.formGrid {
+  display: grid;
+  gap: 16px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.selectionGrid {
+  display: grid;
+  gap: 18px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.checkboxGroup {
+  padding: 18px;
+  border-radius: 22px;
+  background: rgba(248, 250, 253, 0.9);
+  display: grid;
+  gap: 12px;
+}
+
+.checkboxItem,
+.inlineCheck {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.inlineCheck {
+  color: rgba(8, 16, 29, 0.82);
+}
+
+@media (max-width: 980px) {
+  .metricsGrid,
+  .columns,
+  .formGrid,
+  .selectionGrid {
+    grid-template-columns: 1fr;
+  }
+}

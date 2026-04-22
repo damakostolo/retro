@@ -1,0 +1,115 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum Role {
+  USER
+  ADMIN
+}
+
+model User {
+  id           Int        @id @default(autoincrement())
+  username     String     @unique
+  email        String     @unique
+  passwordHash String     @map("password_hash")
+  role         Role       @default(USER)
+  avatarUrl    String?    @map("avatar_url")
+  comments     Comment[]
+  wishlists    Wishlist[]
+  createdAt    DateTime   @default(now()) @map("created_at")
+  updatedAt    DateTime   @updatedAt @map("updated_at")
+
+  @@map("users")
+}
+
+model Game {
+  id            Int            @id @default(autoincrement())
+  title         String
+  slug          String         @unique
+  description   String
+  releaseYear   Int            @map("release_year")
+  developer     String
+  publisher     String
+  coverImageUrl String         @map("cover_image_url")
+  downloadUrl   String?        @map("download_url")
+  rating        Float          @default(0)
+  featured      Boolean        @default(false)
+  screenshots   String[]       @default([])
+  comments      Comment[]
+  wishlists     Wishlist[]
+  genres        GameGenre[]
+  platforms     GamePlatform[]
+  createdAt     DateTime       @default(now()) @map("created_at")
+  updatedAt     DateTime       @updatedAt @map("updated_at")
+
+  @@map("games")
+}
+
+model Genre {
+  id    Int        @id @default(autoincrement())
+  name  String     @unique
+  slug  String     @unique
+  games GameGenre[]
+
+  @@map("genres")
+}
+
+model Platform {
+  id           Int            @id @default(autoincrement())
+  name         String         @unique
+  slug         String         @unique
+  manufacturer String
+  games        GamePlatform[]
+
+  @@map("platforms")
+}
+
+model Comment {
+  id        Int      @id @default(autoincrement())
+  content   String
+  userId    Int      @map("user_id")
+  gameId    Int      @map("game_id")
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  game      Game     @relation(fields: [gameId], references: [id], onDelete: Cascade)
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
+
+  @@map("comments")
+}
+
+model Wishlist {
+  id        Int      @id @default(autoincrement())
+  userId    Int      @map("user_id")
+  gameId    Int      @map("game_id")
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  game      Game     @relation(fields: [gameId], references: [id], onDelete: Cascade)
+  createdAt DateTime @default(now()) @map("created_at")
+
+  @@unique([userId, gameId])
+  @@map("wishlists")
+}
+
+model GameGenre {
+  gameId  Int   @map("game_id")
+  genreId Int   @map("genre_id")
+  game    Game  @relation(fields: [gameId], references: [id], onDelete: Cascade)
+  genre   Genre @relation(fields: [genreId], references: [id], onDelete: Cascade)
+
+  @@id([gameId, genreId])
+  @@map("game_genres")
+}
+
+model GamePlatform {
+  gameId     Int      @map("game_id")
+  platformId Int      @map("platform_id")
+  game       Game     @relation(fields: [gameId], references: [id], onDelete: Cascade)
+  platform   Platform @relation(fields: [platformId], references: [id], onDelete: Cascade)
+
+  @@id([gameId, platformId])
+  @@map("game_platforms")
+}

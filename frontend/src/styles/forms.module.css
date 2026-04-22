@@ -1,0 +1,61 @@
+.stackedForm {
+  display: grid;
+  gap: 16px;
+}
+
+.inlineForm {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  align-items: end;
+}
+
+.field {
+  display: grid;
+  gap: 8px;
+  flex: 1 1 240px;
+}
+
+.field span {
+  color: rgba(8, 16, 29, 0.74);
+  font-size: 0.92rem;
+}
+
+.field input,
+.field textarea,
+.field select {
+  width: 100%;
+  padding: 14px 16px;
+  border-radius: 18px;
+  border: 1px solid rgba(16,24,40,0.06);
+  background: rgba(255,255,255,0.96);
+  color: rgba(8,16,29,0.88);
+  outline: none;
+}
+
+.field input:focus,
+.field textarea:focus,
+.field select:focus {
+  border-color: rgba(39, 215, 255, 0.48);
+  box-shadow: 0 0 0 4px rgba(39, 215, 255, 0.08);
+}
+
+.primaryButton,
+.secondaryButton {
+  border: none;
+  padding: 14px 18px;
+  border-radius: 16px;
+  cursor: pointer;
+}
+
+.primaryButton {
+  background: linear-gradient(135deg, #27d7ff, #ffe45b);
+  color: #08101d;
+  font-weight: 700;
+}
+
+.secondaryButton {
+  background: rgba(242,244,247,0.6);
+  color: rgba(8,16,29,0.84);
+  border: 1px solid rgba(16,24,40,0.04);
+}
